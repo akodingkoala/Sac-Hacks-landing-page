@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SacHacks — Sustainability Edition</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Caveat:wght@600;700&family=Chewy&display=swap');
+
+    :root {
+      --sky: #c9eaf9;
+      --sky-mid: #a8d8ea;
+      --sky-dark: #7ab8d4;
+      --mint: #b5ead7;
+      --sage: #7ec8a0;
+      --grass: #5aad7a;
+      --grass-dark: #3f8a5a;
+      --earth: #d4a574;
+      --sand: #f5e6c8;
+      --yellow: #fff3a3;
+      --sun: #ffd166;
+      --pink: #ffcce0;
+      --lavender: #e0d5f5;
+      --cream: #fffdf5;
+      --text: #2d5016;
+      --text-mid: #4a7a3a;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 48px;
+      background: rgba(201,234,249,0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid rgba(255,255,255,0.6);
+    }
+    .nav-logo {
+      font-family: 'Chewy', cursive;
+      font-size: 1.9rem;
+      font-weight: 400;
+      color: var(--text);
+      letter-spacing: 1px;
+    }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--grass); }
+    .nav-cta {
+      background: var(--grass);
+      color: #fff;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 50px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      box-shadow: 0 3px 10px rgba(90,173,122,0.35);
+    }
+    .nav-cta:hover { background: var(--grass-dark); transform: translateY(-2px); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #d8f0fc 0%, var(--sky) 40%, #ceeef8 70%, #a8d4a0 90%, var(--grass) 100%);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 120px 24px 240px;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.7);
+      color: var(--text-mid);
+      border: 2px solid rgba(90,173,122,0.3);
+      border-radius: 50px;
+      padding: 6px 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .hero-title {
+      font-family: 'Chewy', cursive;
+      font-size: clamp(3.5rem, 9vw, 7rem);
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1.1;
+      margin-bottom: 16px;
+      letter-spacing: 2px;
+      text-shadow: 0 3px 0 rgba(255,255,255,0.7), 0 6px 12px rgba(90,173,122,0.15);
+    }
+    .hero-title span { color: var(--grass-dark); }
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: var(--text-mid);
+      font-weight: 600;
+      max-width: 520px;
+      margin: 0 auto 36px;
+      line-height: 1.6;
+    }
+    .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--grass);
+      color: #fff;
+      border: none;
+      padding: 14px 36px;
+      border-radius: 50px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(90,173,122,0.4);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(90,173,122,0.45); }
+    .btn-secondary {
+      background: rgba(255,255,255,0.75);
+      color: var(--text);
+      border: 2px solid rgba(90,173,122,0.4);
+      padding: 14px 36px;
+      border-radius: 50px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.15s;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.95); transform: translateY(-3px); }
+
+    /* ── SCENE ELEMENTS ── */
+    .sun {
+      position: absolute;
+      top: 70px; right: 120px;
+      width: 90px; height: 90px;
+      animation: spin-slow 30s linear infinite;
+    }
+
+    .cloud {
+      position: absolute;
+      opacity: 0.9;
+    }
+    .cloud-1 { top: 110px; left: 8%; animation: drift 18s ease-in-out infinite; }
+    .cloud-2 { top: 150px; left: 38%; animation: drift 24s ease-in-out infinite reverse; animation-delay: -8s; }
+    .cloud-3 { top: 90px; right: 220px; animation: drift 20s ease-in-out infinite; animation-delay: -4s; }
+
+    /* ground strip */
+    .ground {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 200px;
+    }
+    .ground-svg { width: 100%; height: 100%; }
+
+    /* animals container */
+    .animals {
+      position: absolute;
+      bottom: 60px;
+      left: 0; right: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      padding: 0 5%;
+      pointer-events: none;
+    }
+
+    .animal-wrap { display: flex; flex-direction: column; align-items: center; }
+
+    .bunny  { animation: bob 2.2s ease-in-out infinite; }
+    .bear   { animation: bob 2.6s ease-in-out infinite 0.4s; }
+    .turtle { animation: bob 3.1s ease-in-out infinite 0.8s; }
+    .bird   { animation: flutter 1.8s ease-in-out infinite 0.2s; }
+    .deer   { animation: bob 2.4s ease-in-out infinite 0.6s; }
+    .frog   { animation: frog-hop 2.8s ease-in-out infinite 1.0s; }
+
+    /* floating leaves */
+    .leaf {
+      position: absolute;
+      animation: leaf-fall linear infinite;
+      pointer-events: none;
+    }
+    .leaf-1 { left: 10%; animation-duration: 12s; animation-delay: 0s; top: -40px; }
+    .leaf-2 { left: 25%; animation-duration: 9s; animation-delay: -3s; top: -40px; }
+    .leaf-3 { left: 60%; animation-duration: 14s; animation-delay: -6s; top: -40px; }
+    .leaf-4 { left: 80%; animation-duration: 10s; animation-delay: -1s; top: -40px; }
+    .leaf-5 { left: 45%; animation-duration: 11s; animation-delay: -9s; top: -40px; }
+
+    /* decorative trees in scene */
+    .tree-left  { position: absolute; bottom: 110px; left: 2%; }
+    .tree-right { position: absolute; bottom: 110px; right: 2%; }
+
+    /* flowers on ground */
+    .flowers-strip {
+      position: absolute;
+      bottom: 58px;
+      left: 0; right: 0;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 3%;
+      pointer-events: none;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes bob {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      25%       { transform: translateY(-12px) rotate(-3deg); }
+      75%       { transform: translateY(-8px) rotate(3deg); }
+    }
+    @keyframes flutter {
+      0%, 100% { transform: translateY(0px) rotate(-8deg); }
+      30%       { transform: translateY(-16px) rotate(-4deg); }
+      60%       { transform: translateY(-10px) rotate(-10deg); }
+    }
+    @keyframes frog-hop {
+      0%, 100% { transform: translateY(0px) scaleY(1); }
+      40%       { transform: translateY(-14px) scaleY(1.05); }
+      50%       { transform: translateY(-14px) scaleY(0.95); }
+    }
+    @keyframes drift {
+      0%, 100% { transform: translateX(0px); }
+      50%       { transform: translateX(30px); }
+    }
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @keyframes leaf-fall {
+      0%   { transform: translateY(0px) rotate(0deg) translateX(0px); opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 0.8; }
+      100% { transform: translateY(110vh) rotate(360deg) translateX(60px); opacity: 0; }
+    }
+    @keyframes sway-tree {
+      0%, 100% { transform: rotate(0deg); transform-origin: bottom center; }
+      50%       { transform: rotate(2deg); transform-origin: bottom center; }
+    }
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 4px 20px rgba(90,173,122,0.25); }
+      50%       { box-shadow: 0 4px 30px rgba(90,173,122,0.5); }
+    }
+    @keyframes float-card {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-6px); }
+    }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 80px 24px; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-tag {
+      display: inline-block;
+      background: var(--mint);
+      color: var(--grass-dark);
+      border-radius: 50px;
+      padding: 5px 18px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+    .section-subtitle {
+      font-size: 1rem;
+      color: var(--text-mid);
+      font-weight: 600;
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+    #about::before {
+      content: '';
+      position: absolute;
+      top: -60px; left: -60px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, var(--mint) 0%, transparent 70%);
+      opacity: 0.4;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      margin-top: 40px;
+    }
+    @media (max-width: 700px) { .about-grid { grid-template-columns: 1fr; } }
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 32px;
+    }
+    .stat-card {
+      background: linear-gradient(135deg, var(--sky) 0%, var(--mint) 100%);
+      border-radius: 20px;
+      padding: 22px;
+      text-align: center;
+      border: 2px solid rgba(255,255,255,0.7);
+      animation: float-card 3s ease-in-out infinite;
+    }
+    .stat-card:nth-child(2) { animation-delay: 0.5s; }
+    .stat-card:nth-child(3) { animation-delay: 1s; }
+    .stat-card:nth-child(4) { animation-delay: 1.5s; }
+    .stat-num {
+      font-family: 'Caveat', cursive;
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: var(--grass-dark);
+    }
+    .stat-label { font-size: 0.85rem; font-weight: 700; color: var(--text-mid); margin-top: 4px; }
+    .about-scene { display: flex; justify-content: center; align-items: flex-end; }
+
+    /* ── TRACKS ── */
+    #tracks { background: linear-gradient(180deg, var(--cream) 0%, var(--sky) 100%); }
+    .tracks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .track-card {
+      background: rgba(255,255,255,0.85);
+      border-radius: 24px;
+      padding: 32px 24px;
+      border: 2px solid rgba(255,255,255,0.8);
+      box-shadow: 0 4px 20px rgba(90,173,122,0.12);
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-align: center;
+    }
+    .track-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 30px rgba(90,173,122,0.2);
+    }
+    .track-icon { margin: 0 auto 16px; display: block; }
+    .track-title {
+      font-family: 'Caveat', cursive;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .track-desc { font-size: 0.9rem; color: var(--text-mid); line-height: 1.6; font-weight: 600; }
+
+    /* ── SCHEDULE ── */
+    #schedule { background: var(--white); }
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 48px;
+    }
+    @media (max-width: 650px) { .schedule-grid { grid-template-columns: 1fr; } }
+    .schedule-day {
+      background: linear-gradient(135deg, var(--sky) 0%, var(--mint) 100%);
+      border-radius: 24px;
+      padding: 28px;
+      border: 2px solid rgba(255,255,255,0.8);
+    }
+    .schedule-day-title {
+      font-family: 'Caveat', cursive;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .schedule-item {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 14px;
+      align-items: flex-start;
+    }
+    .schedule-time {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--grass-dark);
+      min-width: 70px;
+      padding-top: 2px;
+    }
+    .schedule-event {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .schedule-event-sub {
+      font-size: 0.8rem;
+      color: var(--text-mid);
+      font-weight: 600;
+    }
+
+    /* ── PRIZES ── */
+    #prizes { background: linear-gradient(180deg, var(--sky) 0%, var(--cream) 100%); }
+    .prizes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+      align-items: end;
+    }
+    @media (max-width: 650px) { .prizes-grid { grid-template-columns: 1fr; } }
+    .prize-card {
+      border-radius: 24px;
+      padding: 36px 24px;
+      text-align: center;
+      border: 2px solid rgba(255,255,255,0.8);
+      box-shadow: 0 4px 20px rgba(90,173,122,0.12);
+    }
+    .prize-card.gold   { background: linear-gradient(135deg, #fff8d6, #ffeaa0); order: -1; padding: 48px 24px; }
+    .prize-card.silver { background: linear-gradient(135deg, #f0f8ff, #d8eef9); }
+    .prize-card.bronze { background: linear-gradient(135deg, #fff0e8, #ffdbc8); }
+    .prize-place {
+      font-family: 'Caveat', cursive;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-mid);
+    }
+    .prize-amount {
+      font-family: 'Caveat', cursive;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .prize-desc { font-size: 0.85rem; color: var(--text-mid); font-weight: 600; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--grass-dark);
+      color: #fff;
+      text-align: center;
+      padding: 48px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--mint), var(--sky-dark), var(--mint));
+    }
+    .footer-logo {
+      font-family: 'Caveat', cursive;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .footer-sub { font-size: 0.9rem; opacity: 0.75; margin-bottom: 28px; font-weight: 600; }
+    .footer-links { display: flex; gap: 28px; justify-content: center; margin-bottom: 28px; flex-wrap: wrap; }
+    .footer-links a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 0.9rem; font-weight: 700; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--mint); }
+    .footer-copy { font-size: 0.8rem; opacity: 0.5; }
+    .footer-animals {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 28px;
+      opacity: 0.85;
+    }
+    .footer-animal { animation: bob 2.5s ease-in-out infinite; }
+    .footer-animal:nth-child(2) { animation-delay: 0.4s; }
+    .footer-animal:nth-child(3) { animation-delay: 0.8s; }
+
+    /* ── SKY BIRDS ── */
+    .sky-bird {
+      position: absolute;
+      z-index: 8;
+      pointer-events: none;
+    }
+    .wing-upper {
+      transform-box: fill-box;
+      transform-origin: right center;
+      animation: flap-up 0.55s ease-in-out infinite;
+    }
+    .wing-lower {
+      transform-box: fill-box;
+      transform-origin: right center;
+      animation: flap-down 0.55s ease-in-out infinite;
+    }
+    @keyframes flap-up {
+      0%, 100% { transform: rotate(-32deg); }
+      50%       { transform: rotate(12deg); }
+    }
+    @keyframes flap-down {
+      0%, 100% { transform: rotate(32deg); }
+      50%       { transform: rotate(-12deg); }
+    }
+    @keyframes fly-across {
+      0%   { transform: translateX(110vw) translateY(0px); }
+      20%  { transform: translateX(85vw)  translateY(-22px); }
+      40%  { transform: translateX(60vw)  translateY(6px); }
+      60%  { transform: translateX(38vw)  translateY(-16px); }
+      80%  { transform: translateX(18vw)  translateY(4px); }
+      100% { transform: translateX(-12vw) translateY(0px); }
+    }
+    .sky-bird-1 { top: 12%; animation: fly-across 20s linear infinite; animation-delay: 0s; }
+    .sky-bird-2 { top: 22%; animation: fly-across 26s linear infinite; animation-delay: -9s; }
+    .sky-bird-3 { top: 8%;  animation: fly-across 17s linear infinite; animation-delay: -5s; }
+    .sky-bird-4 { top: 18%; animation: fly-across 30s linear infinite; animation-delay: -18s; }
+    .sky-bird-5 { top: 28%; animation: fly-across 23s linear infinite; animation-delay: -12s; }
+    .sky-bird-2 .wing-upper, .sky-bird-2 .wing-lower { animation-duration: 0.65s; }
+    .sky-bird-3 .wing-upper, .sky-bird-3 .wing-lower { animation-duration: 0.45s; }
+    .sky-bird-4 .wing-upper, .sky-bird-4 .wing-lower { animation-duration: 0.72s; }
+    .sky-bird-5 .wing-upper, .sky-bird-5 .wing-lower { animation-duration: 0.5s; }
+
+    /* scroll reveal */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SacHacks</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#tracks">Tracks</a></li>
+    <li><a href="#schedule">Schedule</a></li>
+    <li><a href="#prizes">Prizes</a></li>
+  </ul>
+  <button class="nav-cta">Apply Now</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+
+  <!-- Sun -->
+  <div class="sun">
+    <svg viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="45" cy="45" r="26" fill="#ffd166" stroke="#f5a623" stroke-width="2.5"/>
+      <!-- rays -->
+      <g stroke="#f5a623" stroke-width="3" stroke-linecap="round">
+        <line x1="45" y1="5"  x2="45" y2="13"/>
+        <line x1="45" y1="77" x2="45" y2="85"/>
+        <line x1="5"  y1="45" x2="13" y2="45"/>
+        <line x1="77" y1="45" x2="85" y2="45"/>
+        <line x1="17" y1="17" x2="23" y2="23"/>
+        <line x1="67" y1="67" x2="73" y2="73"/>
+        <line x1="73" y1="17" x2="67" y2="23"/>
+        <line x1="23" y1="67" x2="17" y2="73"/>
+      </g>
+      <!-- face -->
+      <ellipse cx="38" cy="43" rx="3.5" ry="4" fill="#f5a623"/>
+      <ellipse cx="52" cy="43" rx="3.5" ry="4" fill="#f5a623"/>
+      <path d="M38 53 Q45 59 52 53" stroke="#f5a623" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    </svg>
+  </div>
+
+  <!-- Clouds -->
+  <div class="cloud cloud-1">
+    <svg width="140" height="70" viewBox="0 0 140 70" fill="none">
+      <ellipse cx="60" cy="45" rx="50" ry="28" fill="white" opacity="0.9"/>
+      <ellipse cx="85" cy="42" rx="40" ry="25" fill="white" opacity="0.9"/>
+      <ellipse cx="40" cy="40" rx="32" ry="22" fill="white" opacity="0.9"/>
+      <ellipse cx="60" cy="25" rx="30" ry="22" fill="white"/>
+      <ellipse cx="90" cy="22" rx="25" ry="20" fill="white"/>
+    </svg>
+  </div>
+  <div class="cloud cloud-2">
+    <svg width="110" height="55" viewBox="0 0 110 55" fill="none">
+      <ellipse cx="48" cy="36" rx="38" ry="22" fill="white" opacity="0.88"/>
+      <ellipse cx="70" cy="33" rx="30" ry="20" fill="white" opacity="0.88"/>
+      <ellipse cx="48" cy="20" rx="24" ry="18" fill="white"/>
+      <ellipse cx="72" cy="17" rx="20" ry="16" fill="white"/>
+    </svg>
+  </div>
+  <div class="cloud cloud-3">
+    <svg width="90" height="46" viewBox="0 0 90 46" fill="none">
+      <ellipse cx="38" cy="30" rx="30" ry="18" fill="white" opacity="0.85"/>
+      <ellipse cx="58" cy="28" rx="24" ry="16" fill="white" opacity="0.85"/>
+      <ellipse cx="38" cy="17" rx="20" ry="15" fill="white"/>
+      <ellipse cx="58" cy="14" rx="16" ry="13" fill="white"/>
+    </svg>
+  </div>
+
+  <!-- Flying Birds -->
+
+  <!-- Bird 1: sky blue, medium -->
+  <div class="sky-bird sky-bird-1">
+    <svg width="58" height="38" viewBox="0 0 58 38" fill="none">
+      <path class="wing-upper" d="M38 17 Q28 6 14 10 Q26 10 38 17Z" fill="#a8d8ea" stroke="#7ab8d4" stroke-width="1.2"/>
+      <ellipse cx="30" cy="22" rx="16" ry="9" fill="#c9eaf9" stroke="#7ab8d4" stroke-width="1.5"/>
+      <path class="wing-lower" d="M38 25 Q28 34 14 30 Q26 26 38 25Z" fill="#a8d8ea" stroke="#7ab8d4" stroke-width="1.2"/>
+      <circle cx="14" cy="18" r="9" fill="#c9eaf9" stroke="#7ab8d4" stroke-width="1.5"/>
+      <ellipse cx="11" cy="20" rx="5" ry="3" fill="#ffcce0" opacity="0.5"/>
+      <circle cx="11" cy="16" r="2.8" fill="#2d5016"/>
+      <circle cx="12" cy="15" r="0.9" fill="white"/>
+      <path d="M6 17 L1 14 L6 11Z" fill="#ffd166" stroke="#f5a623" stroke-width="0.8"/>
+      <path d="M46 21 L54 16 L52 24Z" fill="#a8d8ea" stroke="#7ab8d4" stroke-width="1"/>
+    </svg>
+  </div>
+
+  <!-- Bird 2: mint, small (farther away) -->
+  <div class="sky-bird sky-bird-2">
+    <svg width="42" height="28" viewBox="0 0 42 28" fill="none">
+      <path class="wing-upper" d="M28 13 Q20 5 10 8 Q18 8 28 13Z" fill="#b5ead7" stroke="#7ec8a0" stroke-width="1"/>
+      <ellipse cx="22" cy="16" rx="11" ry="7" fill="#c8f0d8" stroke="#7ec8a0" stroke-width="1.2"/>
+      <path class="wing-lower" d="M28 19 Q20 26 10 23 Q18 20 28 19Z" fill="#b5ead7" stroke="#7ec8a0" stroke-width="1"/>
+      <circle cx="10" cy="13" r="7" fill="#c8f0d8" stroke="#7ec8a0" stroke-width="1.2"/>
+      <ellipse cx="8" cy="15" rx="4" ry="2.5" fill="#ffcce0" opacity="0.5"/>
+      <circle cx="8" cy="11" r="2.2" fill="#2d5016"/>
+      <circle cx="9" cy="10" r="0.7" fill="white"/>
+      <path d="M4 13 L0 10 L4 7Z" fill="#ffd166" stroke="#f5a623" stroke-width="0.7"/>
+      <path d="M33 15 L40 11 L38 18Z" fill="#b5ead7" stroke="#7ec8a0" stroke-width="0.8"/>
+    </svg>
+  </div>
+
+  <!-- Bird 3: lavender, tiny (very far) -->
+  <div class="sky-bird sky-bird-3">
+    <svg width="34" height="22" viewBox="0 0 34 22" fill="none">
+      <path class="wing-upper" d="M22 10 Q16 4 8 6 Q14 6 22 10Z" fill="#d8ccf0" stroke="#b8a8e0" stroke-width="1"/>
+      <ellipse cx="17" cy="13" rx="9" ry="5.5" fill="#e8e0f8" stroke="#b8a8e0" stroke-width="1.2"/>
+      <path class="wing-lower" d="M22 15 Q16 20 8 18 Q14 16 22 15Z" fill="#d8ccf0" stroke="#b8a8e0" stroke-width="1"/>
+      <circle cx="8" cy="10" r="5.5" fill="#e8e0f8" stroke="#b8a8e0" stroke-width="1.2"/>
+      <circle cx="6" cy="8" r="1.8" fill="#2d5016"/>
+      <circle cx="7" cy="7" r="0.6" fill="white"/>
+      <path d="M3 10 L0 8 L3 6Z" fill="#ffd166" stroke="#f5a623" stroke-width="0.6"/>
+      <path d="M26 12 L32 9 L30 15Z" fill="#d8ccf0" stroke="#b8a8e0" stroke-width="0.7"/>
+    </svg>
+  </div>
+
+  <!-- Bird 4: warm cream, medium -->
+  <div class="sky-bird sky-bird-4">
+    <svg width="50" height="34" viewBox="0 0 50 34" fill="none">
+      <path class="wing-upper" d="M32 15 Q24 5 12 9 Q22 9 32 15Z" fill="#f5e6c8" stroke="#d4a574" stroke-width="1.2"/>
+      <ellipse cx="26" cy="20" rx="14" ry="8" fill="#fffdf5" stroke="#d4a574" stroke-width="1.5"/>
+      <path class="wing-lower" d="M32 23 Q24 32 12 28 Q22 24 32 23Z" fill="#f5e6c8" stroke="#d4a574" stroke-width="1.2"/>
+      <circle cx="12" cy="16" r="8" fill="#fffdf5" stroke="#d4a574" stroke-width="1.5"/>
+      <ellipse cx="10" cy="18" rx="4.5" ry="3" fill="#ffcce0" opacity="0.5"/>
+      <circle cx="10" cy="14" r="2.5" fill="#2d5016"/>
+      <circle cx="11" cy="13" r="0.8" fill="white"/>
+      <path d="M5 15 L0 12 L5 9Z" fill="#ffd166" stroke="#f5a623" stroke-width="0.8"/>
+      <path d="M40 18 L48 14 L46 22Z" fill="#f5e6c8" stroke="#d4a574" stroke-width="0.9"/>
+    </svg>
+  </div>
+
+  <!-- Bird 5: pink, small -->
+  <div class="sky-bird sky-bird-5">
+    <svg width="38" height="25" viewBox="0 0 38 25" fill="none">
+      <path class="wing-upper" d="M25 12 Q18 4 9 7 Q16 7 25 12Z" fill="#ffcce0" stroke="#f9a8c9" stroke-width="1"/>
+      <ellipse cx="20" cy="15" rx="10" ry="6.5" fill="#ffe4ee" stroke="#f9a8c9" stroke-width="1.2"/>
+      <path class="wing-lower" d="M25 18 Q18 24 9 21 Q16 18 25 18Z" fill="#ffcce0" stroke="#f9a8c9" stroke-width="1"/>
+      <circle cx="9" cy="12" r="6.5" fill="#ffe4ee" stroke="#f9a8c9" stroke-width="1.2"/>
+      <ellipse cx="7" cy="13.5" rx="3.5" ry="2.2" fill="#ffb3c6" opacity="0.5"/>
+      <circle cx="7" cy="10" r="2" fill="#2d5016"/>
+      <circle cx="8" cy="9" r="0.6" fill="white"/>
+      <path d="M4 12 L0 9 L4 6Z" fill="#ffd166" stroke="#f5a623" stroke-width="0.7"/>
+      <path d="M30 14 L37 10 L35 17Z" fill="#ffcce0" stroke="#f9a8c9" stroke-width="0.8"/>
+    </svg>
+  </div>
+
+  <!-- Floating Leaves -->
+  <div class="leaf leaf-1">
+    <svg width="24" height="28" viewBox="0 0 24 28" fill="none">
+      <path d="M12 2 C18 6 22 14 12 26 C2 14 6 6 12 2Z" fill="#7ec8a0" stroke="#5aad7a" stroke-width="1.5"/>
+      <line x1="12" y1="4" x2="12" y2="24" stroke="#5aad7a" stroke-width="1"/>
+    </svg>
+  </div>
+  <div class="leaf leaf-2">
+    <svg width="18" height="22" viewBox="0 0 18 22" fill="none">
+      <path d="M9 2 C14 5 16 12 9 20 C2 12 4 5 9 2Z" fill="#b5ead7" stroke="#7ec8a0" stroke-width="1.5"/>
+      <line x1="9" y1="3" x2="9" y2="18" stroke="#7ec8a0" stroke-width="1"/>
+    </svg>
+  </div>
+  <div class="leaf leaf-3">
+    <svg width="22" height="26" viewBox="0 0 22 26" fill="none">
+      <path d="M11 2 C17 6 20 13 11 24 C2 13 5 6 11 2Z" fill="#a8d8ea" stroke="#7ab8d4" stroke-width="1.5"/>
+      <line x1="11" y1="4" x2="11" y2="22" stroke="#7ab8d4" stroke-width="1"/>
+    </svg>
+  </div>
+  <div class="leaf leaf-4">
+    <svg width="16" height="20" viewBox="0 0 16 20" fill="none">
+      <path d="M8 2 C13 5 14 11 8 18 C2 11 3 5 8 2Z" fill="#7ec8a0" stroke="#5aad7a" stroke-width="1.5"/>
+    </svg>
+  </div>
+  <div class="leaf leaf-5">
+    <svg width="20" height="24" viewBox="0 0 20 24" fill="none">
+      <path d="M10 2 C16 5 18 12 10 22 C2 12 4 5 10 2Z" fill="#b5ead7" stroke="#5aad7a" stroke-width="1.5"/>
+      <line x1="10" y1="3" x2="10" y2="20" stroke="#5aad7a" stroke-width="1"/>
+    </svg>
+  </div>
+
+  <!-- Trees on sides -->
+  <div class="tree-left" style="animation: sway-tree 4s ease-in-out infinite;">
+    <svg width="80" height="140" viewBox="0 0 80 140" fill="none">
+      <!-- trunk -->
+      <rect x="33" y="100" width="14" height="40" rx="4" fill="#d4a574"/>
+      <!-- layers -->
+      <polygon points="40,10 68,70 12,70" fill="#5aad7a"/>
+      <polygon points="40,35 65,85 15,85" fill="#7ec8a0"/>
+      <polygon points="40,55 62,100 18,100" fill="#5aad7a"/>
+    </svg>
+  </div>
+  <div class="tree-right" style="animation: sway-tree 5s ease-in-out infinite 1s;">
+    <svg width="66" height="120" viewBox="0 0 66 120" fill="none">
+      <rect x="27" y="86" width="12" height="34" rx="4" fill="#d4a574"/>
+      <polygon points="33,8 58,60 8,60" fill="#7ec8a0"/>
+      <polygon points="33,30 55,72 11,72" fill="#5aad7a"/>
+      <polygon points="33,50 52,86 14,86" fill="#7ec8a0"/>
+    </svg>
+  </div>
+
+  <!-- Ground SVG -->
+  <div class="ground">
+    <svg class="ground-svg" viewBox="0 0 1440 200" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 80 Q180 50 360 80 Q540 110 720 70 Q900 30 1080 70 Q1260 110 1440 65 L1440 200 L0 200Z" fill="#5aad7a"/>
+      <path d="M0 100 Q200 75 400 100 Q600 125 800 95 Q1000 65 1200 95 Q1350 115 1440 90 L1440 200 L0 200Z" fill="#3f8a5a"/>
+    </svg>
+  </div>
+
+  <!-- Flowers strip -->
+  <div class="flowers-strip">
+    <!-- Flower 1 -->
+    <svg width="28" height="36" viewBox="0 0 28 36" fill="none">
+      <line x1="14" y1="18" x2="14" y2="36" stroke="#5aad7a" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="14" cy="10" r="7" fill="#ffcce0" stroke="#f9a8c9" stroke-width="1.5"/>
+      <circle cx="14" cy="10" r="3.5" fill="#ffd166"/>
+      <ellipse cx="7"  cy="10" rx="4.5" ry="3" fill="#ffcce0" opacity="0.7"/>
+      <ellipse cx="21" cy="10" rx="4.5" ry="3" fill="#ffcce0" opacity="0.7"/>
+      <ellipse cx="14" cy="3"  rx="3" ry="4.5" fill="#ffcce0" opacity="0.7"/>
+      <ellipse cx="14" cy="17" rx="3" ry="4.5" fill="#ffcce0" opacity="0.7"/>
+    </svg>
+    <svg width="22" height="30" viewBox="0 0 22 30" fill="none">
+      <line x1="11" y1="14" x2="11" y2="30" stroke="#5aad7a" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="11" cy="8" r="5.5" fill="#b5ead7" stroke="#7ec8a0" stroke-width="1.5"/>
+      <circle cx="11" cy="8" r="2.5" fill="#ffd166"/>
+      <ellipse cx="5"  cy="8" rx="3.5" ry="2.5" fill="#b5ead7" opacity="0.7"/>
+      <ellipse cx="17" cy="8" rx="3.5" ry="2.5" fill="#b5ead7" opacity="0.7"/>
+      <ellipse cx="11" cy="2.5" rx="2.5" ry="3.5" fill="#b5ead7" opacity="0.7"/>
+      <ellipse cx="11" cy="13" rx="2.5" ry="3.5" fill="#b5ead7" opacity="0.7"/>
+    </svg>
+    <svg width="30" height="38" viewBox="0 0 30 38" fill="none">
+      <line x1="15" y1="20" x2="15" y2="38" stroke="#5aad7a" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="15" cy="11" r="8" fill="#e0d5f5" stroke="#c4b0f0" stroke-width="1.5"/>
+      <circle cx="15" cy="11" r="3.5" fill="#ffd166"/>
+      <ellipse cx="7"  cy="11" rx="5"  ry="3.5" fill="#e0d5f5" opacity="0.7"/>
+      <ellipse cx="23" cy="11" rx="5"  ry="3.5" fill="#e0d5f5" opacity="0.7"/>
+      <ellipse cx="15" cy="3"  rx="3.5" ry="5" fill="#e0d5f5" opacity="0.7"/>
+      <ellipse cx="15" cy="19" rx="3.5" ry="5" fill="#e0d5f5" opacity="0.7"/>
+    </svg>
+    <svg width="24" height="32" viewBox="0 0 24 32" fill="none">
+      <line x1="12" y1="16" x2="12" y2="32" stroke="#5aad7a" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="12" cy="9" r="6.5" fill="#ffcce0" stroke="#f9a8c9" stroke-width="1.5"/>
+      <circle cx="12" cy="9" r="3" fill="#fff3a3"/>
+      <ellipse cx="5.5" cy="9" rx="4"   ry="3" fill="#ffcce0" opacity="0.7"/>
+      <ellipse cx="18.5" cy="9" rx="4"  ry="3" fill="#ffcce0" opacity="0.7"/>
+      <ellipse cx="12"  cy="2.5" rx="3" ry="4" fill="#ffcce0" opacity="0.7"/>
+      <ellipse cx="12"  cy="15.5" rx="3" ry="4" fill="#ffcce0" opacity="0.7"/>
+    </svg>
+  </div>
+
+  <!-- Animals -->
+  <div class="animals">
+
+    <!-- BUNNY -->
+    <div class="animal-wrap">
+      <svg class="bunny" width="70" height="95" viewBox="0 0 70 95" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- ears -->
+        <ellipse cx="24" cy="22" rx="8"  ry="20" fill="#f0e0e8" stroke="#d4b4c4" stroke-width="2"/>
+        <ellipse cx="46" cy="20" rx="8"  ry="20" fill="#f0e0e8" stroke="#d4b4c4" stroke-width="2"/>
+        <ellipse cx="24" cy="22" rx="4.5" ry="14" fill="#ffb3c6"/>
+        <ellipse cx="46" cy="20" rx="4.5" ry="14" fill="#ffb3c6"/>
+        <!-- body -->
+        <ellipse cx="35" cy="70" rx="22" ry="24" fill="#f5ede8" stroke="#d4b4c4" stroke-width="2"/>
+        <!-- belly -->
+        <ellipse cx="35" cy="74" rx="13" ry="15" fill="#ffe8e8"/>
+        <!-- head -->
+        <circle cx="35" cy="46" r="22" fill="#f5ede8" stroke="#d4b4c4" stroke-width="2"/>
+        <!-- cheeks -->
+        <ellipse cx="22" cy="51" rx="6" ry="4" fill="#ffb3c6" opacity="0.5"/>
+        <ellipse cx="48" cy="51" rx="6" ry="4" fill="#ffb3c6" opacity="0.5"/>
+        <!-- eyes -->
+        <circle cx="27" cy="44" r="4.5" fill="#6b4226"/>
+        <circle cx="43" cy="44" r="4.5" fill="#6b4226"/>
+        <circle cx="28.5" cy="42.5" r="1.5" fill="white"/>
+        <circle cx="44.5" cy="42.5" r="1.5" fill="white"/>
+        <!-- nose -->
+        <ellipse cx="35" cy="52" rx="3" ry="2.2" fill="#f9a8c9"/>
+        <!-- mouth -->
+        <path d="M31 55 Q35 59 39 55" stroke="#d4b4c4" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        <!-- arms -->
+        <ellipse cx="14" cy="68" rx="8" ry="5" fill="#f5ede8" stroke="#d4b4c4" stroke-width="1.5" transform="rotate(-30 14 68)"/>
+        <ellipse cx="56" cy="68" rx="8" ry="5" fill="#f5ede8" stroke="#d4b4c4" stroke-width="1.5" transform="rotate(30 56 68)"/>
+        <!-- tail -->
+        <circle cx="56" cy="84" r="8" fill="white" stroke="#d4b4c4" stroke-width="1.5"/>
+      </svg>
+    </div>
+
+    <!-- BEAR -->
+    <div class="animal-wrap">
+      <svg class="bear" width="80" height="100" viewBox="0 0 80 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- ears -->
+        <circle cx="20" cy="18" r="13" fill="#c8a882" stroke="#a07850" stroke-width="2"/>
+        <circle cx="60" cy="18" r="13" fill="#c8a882" stroke="#a07850" stroke-width="2"/>
+        <circle cx="20" cy="18" r="8"  fill="#e8c4a4"/>
+        <circle cx="60" cy="18" r="8"  fill="#e8c4a4"/>
+        <!-- body -->
+        <ellipse cx="40" cy="72" rx="28" ry="28" fill="#c8a882" stroke="#a07850" stroke-width="2"/>
+        <!-- belly -->
+        <ellipse cx="40" cy="76" rx="18" ry="20" fill="#e8c4a4"/>
+        <!-- head -->
+        <circle cx="40" cy="44" r="26" fill="#c8a882" stroke="#a07850" stroke-width="2"/>
+        <!-- snout -->
+        <ellipse cx="40" cy="54" rx="12" ry="9" fill="#e8c4a4"/>
+        <!-- cheeks -->
+        <ellipse cx="24" cy="50" rx="7" ry="5" fill="#e8a890" opacity="0.45"/>
+        <ellipse cx="56" cy="50" rx="7" ry="5" fill="#e8a890" opacity="0.45"/>
+        <!-- eyes -->
+        <circle cx="31" cy="41" r="5" fill="#3d2010"/>
+        <circle cx="49" cy="41" r="5" fill="#3d2010"/>
+        <circle cx="32.5" cy="39.5" r="1.8" fill="white"/>
+        <circle cx="50.5" cy="39.5" r="1.8" fill="white"/>
+        <!-- nose -->
+        <ellipse cx="40" cy="50" rx="4" ry="3" fill="#3d2010"/>
+        <!-- mouth -->
+        <path d="M34 55 Q40 61 46 55" stroke="#a07850" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <!-- arms -->
+        <ellipse cx="14" cy="74" rx="10" ry="6" fill="#c8a882" stroke="#a07850" stroke-width="1.5" transform="rotate(-20 14 74)"/>
+        <ellipse cx="66" cy="74" rx="10" ry="6" fill="#c8a882" stroke="#a07850" stroke-width="1.5" transform="rotate(20 66 74)"/>
+      </svg>
+    </div>
+
+    <!-- BIRD (on a little branch) -->
+    <div class="animal-wrap">
+      <svg class="bird" width="60" height="75" viewBox="0 0 60 75" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- branch -->
+        <path d="M10 68 Q30 62 55 68" stroke="#a07850" stroke-width="4" stroke-linecap="round"/>
+        <!-- tail -->
+        <path d="M10 45 Q5 52 8 58 Q12 50 18 50Z" fill="#a8d8ea" stroke="#7ab8d4" stroke-width="1.5"/>
+        <!-- body -->
+        <ellipse cx="30" cy="46" rx="18" ry="14" fill="#c9eaf9" stroke="#7ab8d4" stroke-width="2"/>
+        <!-- wing -->
+        <path d="M20 42 Q16 34 28 34 Q22 40 32 42Z" fill="#a8d8ea" stroke="#7ab8d4" stroke-width="1.5"/>
+        <!-- belly -->
+        <ellipse cx="32" cy="50" rx="10" ry="8" fill="#e8f7fd"/>
+        <!-- head -->
+        <circle cx="38" cy="34" r="14" fill="#c9eaf9" stroke="#7ab8d4" stroke-width="2"/>
+        <!-- cheek -->
+        <ellipse cx="34" cy="37" rx="5" ry="3.5" fill="#ffcce0" opacity="0.6"/>
+        <!-- eye -->
+        <circle cx="42" cy="32" r="4.5" fill="#2d5016"/>
+        <circle cx="43.5" cy="30.5" r="1.5" fill="white"/>
+        <!-- beak -->
+        <path d="M50 33 L58 30 L50 27Z" fill="#ffd166" stroke="#f5a623" stroke-width="1"/>
+        <!-- feet -->
+        <line x1="28" y1="58" x2="24" y2="67" stroke="#a07850" stroke-width="2" stroke-linecap="round"/>
+        <line x1="24" y1="67" x2="20" y2="70" stroke="#a07850" stroke-width="2" stroke-linecap="round"/>
+        <line x1="24" y1="67" x2="25" y2="71" stroke="#a07850" stroke-width="2" stroke-linecap="round"/>
+        <line x1="34" y1="58" x2="37" y2="67" stroke="#a07850" stroke-width="2" stroke-linecap="round"/>
+        <line x1="37" y1="67" x2="33" y2="71" stroke="#a07850" stroke-width="2" stroke-linecap="round"/>
+        <line x1="37" y1="67" x2="40" y2="71" stroke="#a07850" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <!-- TURTLE -->
+    <div class="animal-wrap">
+      <svg class="turtle" width="90" height="70" viewBox="0 0 90 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- legs -->
+        <ellipse cx="18" cy="52" rx="12" ry="8" fill="#7ec8a0" stroke="#5aad7a" stroke-width="1.5" transform="rotate(-30 18 52)"/>
+        <ellipse cx="72" cy="52" rx="12" ry="8" fill="#7ec8a0" stroke="#5aad7a" stroke-width="1.5" transform="rotate(30 72 52)"/>
+        <ellipse cx="22" cy="28" rx="10" ry="7" fill="#7ec8a0" stroke="#5aad7a" stroke-width="1.5" transform="rotate(30 22 28)"/>
+        <ellipse cx="68" cy="28" rx="10" ry="7" fill="#7ec8a0" stroke="#5aad7a" stroke-width="1.5" transform="rotate(-30 68 28)"/>
+        <!-- shell -->
+        <ellipse cx="45" cy="40" rx="30" ry="22" fill="#5aad7a" stroke="#3f8a5a" stroke-width="2.5"/>
+        <!-- shell pattern -->
+        <ellipse cx="45" cy="38" rx="12" ry="9" fill="#7ec8a0" stroke="#3f8a5a" stroke-width="1.5"/>
+        <ellipse cx="28" cy="35" rx="7"  ry="5.5" fill="#7ec8a0" stroke="#3f8a5a" stroke-width="1.2"/>
+        <ellipse cx="62" cy="35" rx="7"  ry="5.5" fill="#7ec8a0" stroke="#3f8a5a" stroke-width="1.2"/>
+        <ellipse cx="36" cy="50" rx="7"  ry="5" fill="#7ec8a0" stroke="#3f8a5a" stroke-width="1.2"/>
+        <ellipse cx="54" cy="50" rx="7"  ry="5" fill="#7ec8a0" stroke="#3f8a5a" stroke-width="1.2"/>
+        <!-- tail -->
+        <path d="M74 45 Q84 42 80 50Z" fill="#7ec8a0" stroke="#5aad7a" stroke-width="1.2"/>
+        <!-- head -->
+        <circle cx="14" cy="37" r="12" fill="#98d4a8" stroke="#5aad7a" stroke-width="2"/>
+        <!-- eye -->
+        <circle cx="10" cy="33" r="3.5" fill="#2d5016"/>
+        <circle cx="11" cy="32" r="1.2" fill="white"/>
+        <!-- smile -->
+        <path d="M8 40 Q14 46 20 40" stroke="#3f8a5a" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        <!-- cheek -->
+        <ellipse cx="16" cy="41" rx="4" ry="2.5" fill="#ffb3c6" opacity="0.5"/>
+      </svg>
+    </div>
+
+    <!-- DEER -->
+    <div class="animal-wrap">
+      <svg class="deer" width="75" height="105" viewBox="0 0 75 105" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- antlers -->
+        <path d="M28 16 Q20 4 12 2 Q16 10 14 16" stroke="#a07850" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <path d="M28 16 Q22 8 18 6" stroke="#a07850" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <path d="M47 14 Q56 2 64 1 Q60 9 62 15" stroke="#a07850" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <path d="M47 14 Q54 6 58 5" stroke="#a07850" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <!-- ears -->
+        <ellipse cx="21" cy="26" rx="9" ry="6" fill="#e8c4a4" stroke="#c8a882" stroke-width="1.5" transform="rotate(-20 21 26)"/>
+        <ellipse cx="54" cy="24" rx="9" ry="6" fill="#e8c4a4" stroke="#c8a882" stroke-width="1.5" transform="rotate(20 54 24)"/>
+        <ellipse cx="21" cy="26" rx="5.5" ry="3.5" fill="#ffb3c6" transform="rotate(-20 21 26)"/>
+        <ellipse cx="54" cy="24" rx="5.5" ry="3.5" fill="#ffb3c6" transform="rotate(20 54 24)"/>
+        <!-- body -->
+        <ellipse cx="38" cy="75" rx="22" ry="27" fill="#e8c4a4" stroke="#c8a882" stroke-width="2"/>
+        <!-- belly -->
+        <ellipse cx="38" cy="80" rx="13" ry="18" fill="#f5ede8"/>
+        <!-- spots -->
+        <circle cx="28" cy="68" r="4" fill="white" opacity="0.7"/>
+        <circle cx="46" cy="64" r="3.5" fill="white" opacity="0.7"/>
+        <circle cx="32" cy="79" r="3" fill="white" opacity="0.6"/>
+        <!-- legs -->
+        <rect x="24" y="96" width="8" height="22" rx="4" fill="#c8a882" stroke="#a07850" stroke-width="1.5"/>
+        <rect x="42" y="96" width="8" height="22" rx="4" fill="#c8a882" stroke="#a07850" stroke-width="1.5"/>
+        <!-- head -->
+        <circle cx="38" cy="38" r="22" fill="#e8c4a4" stroke="#c8a882" stroke-width="2"/>
+        <!-- snout -->
+        <ellipse cx="38" cy="48" rx="10" ry="7.5" fill="#d4a574"/>
+        <!-- cheeks -->
+        <ellipse cx="23" cy="43" rx="6" ry="4" fill="#e8a890" opacity="0.4"/>
+        <ellipse cx="53" cy="43" rx="6" ry="4" fill="#e8a890" opacity="0.4"/>
+        <!-- eyes -->
+        <circle cx="28" cy="36" r="6" fill="#3d2010"/>
+        <circle cx="48" cy="36" r="6" fill="#3d2010"/>
+        <circle cx="30" cy="34" r="2" fill="white"/>
+        <circle cx="50" cy="34" r="2" fill="white"/>
+        <!-- nose -->
+        <ellipse cx="38" cy="45" rx="4.5" ry="3.2" fill="#f9a8c9"/>
+        <!-- mouth -->
+        <path d="M32 50 Q38 56 44 50" stroke="#c8a882" stroke-width="2" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+
+    <!-- FROG -->
+    <div class="animal-wrap">
+      <svg class="frog" width="72" height="70" viewBox="0 0 72 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- back legs -->
+        <ellipse cx="14" cy="58" rx="14" ry="8" fill="#7ec8a0" stroke="#5aad7a" stroke-width="1.5" transform="rotate(-20 14 58)"/>
+        <ellipse cx="58" cy="58" rx="14" ry="8" fill="#7ec8a0" stroke="#5aad7a" stroke-width="1.5" transform="rotate(20 58 58)"/>
+        <!-- body -->
+        <ellipse cx="36" cy="48" rx="24" ry="20" fill="#98d4a8" stroke="#5aad7a" stroke-width="2"/>
+        <!-- belly -->
+        <ellipse cx="36" cy="52" rx="16" ry="14" fill="#c8f0d8"/>
+        <!-- front legs -->
+        <ellipse cx="16" cy="52" rx="10" ry="6" fill="#7ec8a0" stroke="#5aad7a" stroke-width="1.5" transform="rotate(-10 16 52)"/>
+        <ellipse cx="56" cy="52" rx="10" ry="6" fill="#7ec8a0" stroke="#5aad7a" stroke-width="1.5" transform="rotate(10 56 52)"/>
+        <!-- head — eye bumps first -->
+        <circle cx="24" cy="18" r="12" fill="#98d4a8" stroke="#5aad7a" stroke-width="2"/>
+        <circle cx="48" cy="18" r="12" fill="#98d4a8" stroke="#5aad7a" stroke-width="2"/>
+        <!-- head base -->
+        <ellipse cx="36" cy="26" rx="24" ry="18" fill="#98d4a8" stroke="#5aad7a" stroke-width="2"/>
+        <!-- eyes -->
+        <circle cx="24" cy="18" r="7"  fill="#f5ede8"/>
+        <circle cx="48" cy="18" r="7"  fill="#f5ede8"/>
+        <circle cx="24" cy="18" r="4.5" fill="#2d5016"/>
+        <circle cx="48" cy="18" r="4.5" fill="#2d5016"/>
+        <circle cx="25.5" cy="16.5" r="1.5" fill="white"/>
+        <circle cx="49.5" cy="16.5" r="1.5" fill="white"/>
+        <!-- nostrils -->
+        <circle cx="33" cy="28" r="1.8" fill="#5aad7a"/>
+        <circle cx="39" cy="28" r="1.8" fill="#5aad7a"/>
+        <!-- smile -->
+        <path d="M22 34 Q36 42 50 34" stroke="#5aad7a" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <!-- cheeks -->
+        <ellipse cx="18" cy="34" rx="6" ry="4" fill="#ffb3c6" opacity="0.5"/>
+        <ellipse cx="54" cy="34" rx="6" ry="4" fill="#ffb3c6" opacity="0.5"/>
+      </svg>
+    </div>
+
+  </div>
+
+  <!-- Hero text -->
+  <div class="hero-content">
+    <div class="hero-tag">Hackathon 2026</div>
+    <h1 class="hero-title">SacHacks<br><span>Goes Green</span></h1>
+    <p class="hero-sub">Build tech for a better planet. 36 hours of hacking, learning, and creating sustainable solutions that matter.</p>
+    <div class="hero-btns">
+      <button class="btn-primary">Apply Now</button>
+      <button class="btn-secondary">Learn More</button>
+    </div>
+  </div>
+
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="section-tag">About</div>
+        <h2 class="section-title">What is<br>SacHacks?</h2>
+        <p class="section-subtitle">SacHacks is Sacramento's premier student hackathon — now with a full sustainability focus. For 36 hours, teams of up to 4 hackers will dream up, design, and deploy solutions for the planet's most pressing challenges.</p>
+        <div class="about-stats">
+          <div class="stat-card">
+            <div class="stat-num">36</div>
+            <div class="stat-label">Hours of Hacking</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">400+</div>
+            <div class="stat-label">Participants</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">$10K</div>
+            <div class="stat-label">In Prizes</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">30+</div>
+            <div class="stat-label">Sponsors</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-scene reveal" style="transition-delay:0.2s;">
+        <!-- little forest scene illustration -->
+        <svg width="340" height="300" viewBox="0 0 340 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- sky bg -->
+          <rect width="340" height="300" rx="24" fill="#d8f0fc"/>
+          <!-- sun -->
+          <circle cx="290" cy="50" r="36" fill="#ffd166" opacity="0.7"/>
+          <!-- ground -->
+          <ellipse cx="170" cy="285" rx="175" ry="40" fill="#5aad7a"/>
+          <!-- big tree center -->
+          <rect x="158" y="160" width="20" height="90" rx="6" fill="#a07850"/>
+          <polygon points="168,60 220,160 116,160" fill="#5aad7a"/>
+          <polygon points="168,95 215,175 121,175" fill="#7ec8a0"/>
+          <polygon points="168,125 210,190 126,190" fill="#5aad7a"/>
+          <!-- small tree left -->
+          <rect x="60" y="200" width="12" height="60" rx="4" fill="#a07850"/>
+          <polygon points="66,140 94,200 38,200" fill="#7ec8a0"/>
+          <polygon points="66,165 90,210 42,210" fill="#5aad7a"/>
+          <!-- small tree right -->
+          <rect x="260" y="200" width="12" height="60" rx="4" fill="#a07850"/>
+          <polygon points="266,140 294,200 238,200" fill="#5aad7a"/>
+          <polygon points="266,165 290,210 242,210" fill="#7ec8a0"/>
+          <!-- mushrooms -->
+          <rect x="100" y="252" width="8" height="14" rx="3" fill="#d4a574"/>
+          <ellipse cx="104" cy="253" rx="14" ry="9" fill="#e84c6b" opacity="0.8"/>
+          <circle cx="100" cy="251" r="2" fill="white" opacity="0.7"/>
+          <circle cx="107" cy="249" r="1.5" fill="white" opacity="0.7"/>
+          <rect x="220" y="255" width="7" height="12" rx="3" fill="#d4a574"/>
+          <ellipse cx="224" cy="256" rx="12" ry="8" fill="#e84c6b" opacity="0.8"/>
+          <circle cx="220" cy="254" r="1.8" fill="white" opacity="0.7"/>
+          <circle cx="227" cy="252" r="1.3" fill="white" opacity="0.7"/>
+          <!-- flowers -->
+          <circle cx="130" cy="264" r="7" fill="#ffcce0"/>
+          <circle cx="130" cy="264" r="3" fill="#ffd166"/>
+          <circle cx="200" cy="268" r="6" fill="#e0d5f5"/>
+          <circle cx="200" cy="268" r="2.5" fill="#ffd166"/>
+          <!-- little bird on tree -->
+          <ellipse cx="215" cy="108" rx="10" ry="7" fill="#c9eaf9" stroke="#7ab8d4" stroke-width="1.5"/>
+          <circle cx="222" cy="104" r="7" fill="#c9eaf9" stroke="#7ab8d4" stroke-width="1.5"/>
+          <circle cx="225" cy="103" r="2.5" fill="#2d5016"/>
+          <circle cx="226" cy="102" r="0.8" fill="white"/>
+          <path d="M229 104 L234 102 L229 100Z" fill="#ffd166"/>
+          <!-- clouds -->
+          <ellipse cx="60"  cy="50" rx="35" ry="20" fill="white" opacity="0.8"/>
+          <ellipse cx="85"  cy="44" rx="28" ry="18" fill="white" opacity="0.8"/>
+          <ellipse cx="50"  cy="40" rx="22" ry="16" fill="white" opacity="0.8"/>
+          <ellipse cx="200" cy="35" rx="28" ry="16" fill="white" opacity="0.7"/>
+          <ellipse cx="222" cy="30" rx="22" ry="14" fill="white" opacity="0.7"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRACKS -->
+<section id="tracks">
+  <div class="container">
+    <div style="text-align:center;" class="reveal">
+      <div class="section-tag">Challenge Tracks</div>
+      <h2 class="section-title">Pick Your Path</h2>
+      <p class="section-subtitle" style="margin:0 auto;">Choose a track that matches your passion. Each track focuses on a real-world sustainability challenge where technology can make a difference.</p>
+    </div>
+    <div class="tracks-grid">
+
+      <div class="track-card reveal">
+        <svg class="track-icon" width="72" height="72" viewBox="0 0 72 72" fill="none">
+          <!-- solar panel -->
+          <rect x="8" y="20" width="56" height="36" rx="6" fill="#a8d8ea" stroke="#7ab8d4" stroke-width="2"/>
+          <line x1="8" y1="32" x2="64" y2="32" stroke="#7ab8d4" stroke-width="1.5"/>
+          <line x1="8" y1="44" x2="64" y2="44" stroke="#7ab8d4" stroke-width="1.5"/>
+          <line x1="27" y1="20" x2="27" y2="56" stroke="#7ab8d4" stroke-width="1.5"/>
+          <line x1="46" y1="20" x2="46" y2="56" stroke="#7ab8d4" stroke-width="1.5"/>
+          <!-- sun rays -->
+          <circle cx="55" cy="12" r="8" fill="#ffd166"/>
+          <line x1="55" y1="1" x2="55" y2="5" stroke="#f5a623" stroke-width="2" stroke-linecap="round"/>
+          <line x1="64" y1="4" x2="62" y2="7" stroke="#f5a623" stroke-width="2" stroke-linecap="round"/>
+          <line x1="67" y1="12" x2="63" y2="12" stroke="#f5a623" stroke-width="2" stroke-linecap="round"/>
+          <!-- pole -->
+          <rect x="33" y="56" width="6" height="14" rx="2" fill="#a07850"/>
+        </svg>
+        <div class="track-title">Clean Energy</div>
+        <div class="track-desc">Optimize renewable energy systems, reduce grid waste, and build tools that help communities transition to clean power.</div>
+      </div>
+
+      <div class="track-card reveal" style="transition-delay:0.1s;">
+        <svg class="track-icon" width="72" height="72" viewBox="0 0 72 72" fill="none">
+          <!-- water droplet -->
+          <path d="M36 8 Q52 28 52 44 A16 16 0 0 1 20 44 Q20 28 36 8Z" fill="#a8d8ea" stroke="#7ab8d4" stroke-width="2"/>
+          <path d="M36 22 Q44 34 44 42 A8 8 0 0 1 28 42 Q28 34 36 22Z" fill="#c9eaf9"/>
+          <!-- little fish -->
+          <ellipse cx="36" cy="44" rx="8" ry="5" fill="#7ab8d4"/>
+          <path d="M44 42 L50 38 L50 46Z" fill="#7ab8d4"/>
+          <circle cx="32" cy="42" r="1.5" fill="white"/>
+        </svg>
+        <div class="track-title">Water & Ocean</div>
+        <div class="track-desc">Tackle water scarcity, ocean plastic tracking, pollution monitoring, and smarter irrigation systems for agriculture.</div>
+      </div>
+
+      <div class="track-card reveal" style="transition-delay:0.2s;">
+        <svg class="track-icon" width="72" height="72" viewBox="0 0 72 72" fill="none">
+          <!-- recycle arrows -->
+          <path d="M36 8 L44 22 L28 22Z" fill="#7ec8a0"/>
+          <path d="M28 22 Q16 22 12 34 Q8 46 20 54" stroke="#7ec8a0" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <path d="M20 54 L18 40 L32 46Z" fill="#7ec8a0"/>
+          <path d="M44 22 Q56 22 60 34 Q64 46 52 54" stroke="#5aad7a" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <path d="M52 54 L50 40 L64 46Z" fill="#5aad7a"/>
+          <path d="M20 54 Q28 66 36 64 Q44 66 52 54" stroke="#3f8a5a" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <path d="M36 64 L30 52 L42 52Z" fill="#3f8a5a"/>
+        </svg>
+        <div class="track-title">Zero Waste</div>
+        <div class="track-desc">Design circular economy platforms, smart waste sorting systems, composting networks, and packaging reduction tools.</div>
+      </div>
+
+      <div class="track-card reveal" style="transition-delay:0.3s;">
+        <svg class="track-icon" width="72" height="72" viewBox="0 0 72 72" fill="none">
+          <!-- city with plants -->
+          <rect x="10" y="36" width="16" height="30" rx="2" fill="#a8d8ea"/>
+          <rect x="28" y="22" width="16" height="44" rx="2" fill="#c9eaf9"/>
+          <rect x="46" y="30" width="16" height="36" rx="2" fill="#a8d8ea"/>
+          <!-- windows -->
+          <rect x="14" y="40" width="4" height="4" rx="1" fill="#ffd166"/>
+          <rect x="20" y="40" width="4" height="4" rx="1" fill="#ffd166"/>
+          <rect x="32" y="28" width="4" height="4" rx="1" fill="#ffd166"/>
+          <rect x="38" y="28" width="4" height="4" rx="1" fill="#ffd166"/>
+          <rect x="50" y="34" width="4" height="4" rx="1" fill="#ffd166"/>
+          <rect x="56" y="34" width="4" height="4" rx="1" fill="#ffd166"/>
+          <!-- roof garden -->
+          <ellipse cx="36" cy="20" rx="14" ry="7" fill="#7ec8a0"/>
+          <circle cx="30" cy="17" r="4" fill="#5aad7a"/>
+          <circle cx="36" cy="14" r="5" fill="#3f8a5a"/>
+          <circle cx="42" cy="17" r="4" fill="#5aad7a"/>
+          <!-- ground green -->
+          <rect x="8" y="64" width="56" height="6" rx="3" fill="#5aad7a"/>
+        </svg>
+        <div class="track-title">Smart Cities</div>
+        <div class="track-desc">Build tools for urban food forests, green transit systems, community air quality monitoring, and neighborhood resilience.</div>
+      </div>
+
+      <div class="track-card reveal" style="transition-delay:0.15s;">
+        <svg class="track-icon" width="72" height="72" viewBox="0 0 72 72" fill="none">
+          <!-- forest/trees -->
+          <rect x="32" y="44" width="8" height="24" rx="3" fill="#a07850"/>
+          <polygon points="36,6 54,44 18,44" fill="#5aad7a"/>
+          <polygon points="36,22 50,50 22,50" fill="#7ec8a0"/>
+          <!-- small trees -->
+          <rect x="10" y="52" width="6" height="16" rx="2" fill="#a07850"/>
+          <polygon points="13,30 25,52 1,52"  fill="#7ec8a0"/>
+          <rect x="56" y="52" width="6" height="16" rx="2" fill="#a07850"/>
+          <polygon points="59,32 71,52 47,52" fill="#5aad7a"/>
+          <!-- little bird -->
+          <path d="M50 18 Q54 14 58 18" stroke="#a07850" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <path d="M44 14 Q48 10 52 14" stroke="#a07850" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        </svg>
+        <div class="track-title">Biodiversity</div>
+        <div class="track-desc">Create species tracking apps, deforestation monitors, wildlife corridor planners, and tools to protect natural ecosystems.</div>
+      </div>
+
+      <div class="track-card reveal" style="transition-delay:0.25s;">
+        <svg class="track-icon" width="72" height="72" viewBox="0 0 72 72" fill="none">
+          <!-- fork and leaf -->
+          <path d="M24 8 L24 28 Q24 36 32 36 L32 64" stroke="#7ec8a0" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <path d="M16 8 L16 24" stroke="#7ec8a0" stroke-width="3" stroke-linecap="round"/>
+          <path d="M24 8 L24 24" stroke="#7ec8a0" stroke-width="3" stroke-linecap="round"/>
+          <path d="M32 8 L32 24" stroke="#7ec8a0" stroke-width="3" stroke-linecap="round"/>
+          <!-- leaf/plant on right side -->
+          <path d="M48 64 L48 36 Q48 20 60 16 Q56 30 56 36 L56 64" stroke="#5aad7a" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+          <path d="M48 28 Q38 24 36 14 Q44 18 48 28Z" fill="#7ec8a0"/>
+          <path d="M56 24 Q66 20 68 10 Q60 14 56 24Z" fill="#5aad7a"/>
+        </svg>
+        <div class="track-title">Food Systems</div>
+        <div class="track-desc">Tackle food waste, build precision farming apps, optimize local supply chains, and connect urban growers with communities.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section id="schedule">
+  <div class="container">
+    <div class="reveal" style="text-align:center;">
+      <div class="section-tag">Schedule</div>
+      <h2 class="section-title">Event Timeline</h2>
+      <p class="section-subtitle" style="margin:0 auto;">Two days of creativity, collaboration, and caffeine. Here's the plan.</p>
+    </div>
+    <div class="schedule-grid" style="margin-top:48px;">
+      <div class="schedule-day reveal">
+        <div class="schedule-day-title">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <circle cx="14" cy="14" r="12" fill="#ffd166" stroke="#f5a623" stroke-width="2"/>
+            <line x1="14" y1="2"  x2="14" y2="6"  stroke="#f5a623" stroke-width="2" stroke-linecap="round"/>
+            <line x1="14" y1="22" x2="14" y2="26" stroke="#f5a623" stroke-width="2" stroke-linecap="round"/>
+            <line x1="2"  y1="14" x2="6"  y2="14" stroke="#f5a623" stroke-width="2" stroke-linecap="round"/>
+            <line x1="22" y1="14" x2="26" y2="14" stroke="#f5a623" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="14" cy="14" r="4" fill="#f5a623"/>
+          </svg>
+          Day 1 — Saturday
+        </div>
+        <div class="schedule-item"><div class="schedule-time">9:00 AM</div><div><div class="schedule-event">Check-In Opens</div><div class="schedule-event-sub">Grab your badge and swag</div></div></div>
+        <div class="schedule-item"><div class="schedule-time">10:00 AM</div><div><div class="schedule-event">Opening Ceremony</div><div class="schedule-event-sub">Keynote + sponsor intros</div></div></div>
+        <div class="schedule-item"><div class="schedule-time">11:00 AM</div><div><div class="schedule-event">Hacking Begins!</div><div class="schedule-event-sub">Form teams and start building</div></div></div>
+        <div class="schedule-item"><div class="schedule-time">12:30 PM</div><div><div class="schedule-event">Lunch</div><div class="schedule-event-sub">Plant-based menu provided</div></div></div>
+        <div class="schedule-item"><div class="schedule-time">3:00 PM</div><div><div class="schedule-event">Workshop: AI for Climate</div><div class="schedule-event-sub">Hands-on session</div></div></div>
+        <div class="schedule-item"><div class="schedule-time">7:00 PM</div><div><div class="schedule-event">Dinner</div><div class="schedule-event-sub">Sustainability showcase</div></div></div>
+        <div class="schedule-item"><div class="schedule-time">9:00 PM</div><div><div class="schedule-event">Midnight Snack Run</div><div class="schedule-event-sub">Keep hacking!</div></div></div>
+      </div>
+      <div class="schedule-day reveal" style="transition-delay:0.15s;">
+        <div class="schedule-day-title">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <circle cx="14" cy="14" r="12" fill="#a8d8ea" stroke="#7ab8d4" stroke-width="2"/>
+            <path d="M18 8 Q22 14 18 20 Q12 22 8 18 Q10 24 18 24 Q26 22 26 14 Q26 6 18 8Z" fill="#7ab8d4"/>
+            <circle cx="12" cy="12" r="3" fill="#c9eaf9"/>
+          </svg>
+          Day 2 — Sunday
+        </div>
+        <div class="schedule-item"><div class="schedule-time">8:00 AM</div><div><div class="schedule-event">Breakfast</div><div class="schedule-event-sub">Rise and grind</div></div></div>
+        <div class="schedule-item"><div class="schedule-time">10:00 AM</div><div><div class="schedule-event">Workshop: Pitching Green Tech</div><div class="schedule-event-sub">How to tell your story</div></div></div>
+        <div class="schedule-item"><div class="schedule-time">11:00 AM</div><div><div class="schedule-event">Submissions Due</div><div class="schedule-event-sub">Final code freeze</div></div></div>
+        <div class="schedule-item"><div class="schedule-time">11:30 AM</div><div><div class="schedule-event">Judging Period</div><div class="schedule-event-sub">Expo-style demos</div></div></div>
+        <div class="schedule-item"><div class="schedule-time">1:00 PM</div><div><div class="schedule-event">Lunch</div><div class="schedule-event-sub">Final stretch fuel</div></div></div>
+        <div class="schedule-item"><div class="schedule-time">2:30 PM</div><div><div class="schedule-event">Finalist Presentations</div><div class="schedule-event-sub">Top teams pitch live</div></div></div>
+        <div class="schedule-item"><div class="schedule-time">4:00 PM</div><div><div class="schedule-event">Awards & Closing</div><div class="schedule-event-sub">Prizes, photos, farewells</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIZES -->
+<section id="prizes">
+  <div class="container">
+    <div class="reveal" style="text-align:center;">
+      <div class="section-tag">Prizes</div>
+      <h2 class="section-title">Rewards for<br>Earth Heroes</h2>
+      <p class="section-subtitle" style="margin:0 auto;">Build something impactful and take home more than just a win.</p>
+    </div>
+    <div class="prizes-grid" style="margin-top:48px; align-items:end;">
+      <div class="prize-card silver reveal">
+        <svg width="52" height="52" viewBox="0 0 52 52" fill="none" style="margin:0 auto 12px;">
+          <!-- 2nd place trophy -->
+          <rect x="18" y="40" width="16" height="8" rx="3" fill="#a8d8ea"/>
+          <rect x="12" y="46" width="28" height="5" rx="3" fill="#7ab8d4"/>
+          <path d="M10 10 L10 28 Q10 38 26 38 Q42 38 42 28 L42 10Z" fill="#c9eaf9" stroke="#7ab8d4" stroke-width="2.5"/>
+          <path d="M10 14 Q4 14 4 22 Q4 30 10 30" stroke="#7ab8d4" stroke-width="2" fill="none"/>
+          <path d="M42 14 Q48 14 48 22 Q48 30 42 30" stroke="#7ab8d4" stroke-width="2" fill="none"/>
+          <text x="26" y="30" text-anchor="middle" font-size="16" font-weight="bold" fill="#7ab8d4" font-family="Nunito">2</text>
+        </svg>
+        <div class="prize-place">Second Place</div>
+        <div class="prize-amount">$2,000</div>
+        <div class="prize-desc">Cash prize + partner credits + featured in SacHacks showcase</div>
+      </div>
+      <div class="prize-card gold reveal" style="transition-delay:0.1s;">
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none" style="margin:0 auto 16px;">
+          <!-- gold trophy -->
+          <rect x="22" y="50" width="20" height="10" rx="4" fill="#d4a574"/>
+          <rect x="14" y="58" width="36" height="6" rx="3" fill="#c8a882"/>
+          <path d="M12 8 L12 34 Q12 48 32 48 Q52 48 52 34 L52 8Z" fill="#ffd166" stroke="#f5a623" stroke-width="2.5"/>
+          <path d="M12 14 Q4 14 4 26 Q4 38 12 38" stroke="#f5a623" stroke-width="2.5" fill="none"/>
+          <path d="M52 14 Q60 14 60 26 Q60 38 52 38" stroke="#f5a623" stroke-width="2.5" fill="none"/>
+          <!-- star on trophy -->
+          <path d="M32 18 L34.5 25 L42 25 L36 29.5 L38.5 36.5 L32 32 L25.5 36.5 L28 29.5 L22 25 L29.5 25Z" fill="#f5a623"/>
+        </svg>
+        <div class="prize-place">First Place</div>
+        <div class="prize-amount">$5,000</div>
+        <div class="prize-desc">Cash prize + cloud credits + mentorship sessions + press feature + SacHacks Hall of Fame</div>
+      </div>
+      <div class="prize-card bronze reveal" style="transition-delay:0.2s;">
+        <svg width="52" height="52" viewBox="0 0 52 52" fill="none" style="margin:0 auto 12px;">
+          <rect x="18" y="40" width="16" height="8" rx="3" fill="#e8c4a4"/>
+          <rect x="12" y="46" width="28" height="5" rx="3" fill="#c8a882"/>
+          <path d="M10 10 L10 28 Q10 38 26 38 Q42 38 42 28 L42 10Z" fill="#f5e0c8" stroke="#c8a882" stroke-width="2.5"/>
+          <path d="M10 14 Q4 14 4 22 Q4 30 10 30" stroke="#c8a882" stroke-width="2" fill="none"/>
+          <path d="M42 14 Q48 14 48 22 Q48 30 42 30" stroke="#c8a882" stroke-width="2" fill="none"/>
+          <text x="26" y="30" text-anchor="middle" font-size="16" font-weight="bold" fill="#c8a882" font-family="Nunito">3</text>
+        </svg>
+        <div class="prize-place">Third Place</div>
+        <div class="prize-amount">$1,000</div>
+        <div class="prize-desc">Cash prize + partner swag bag + networking opportunities</div>
+      </div>
+    </div>
+    <!-- special prizes -->
+    <div style="display:flex; gap:20px; margin-top:24px; flex-wrap:wrap;" class="reveal">
+      <div style="flex:1; min-width:200px; background:rgba(255,255,255,0.7); border-radius:20px; padding:24px; border:2px solid rgba(255,255,255,0.8); text-align:center;">
+        <div style="font-family:'Caveat',cursive; font-size:1.3rem; font-weight:700; color:var(--text); margin-bottom:6px;">Best Use of AI</div>
+        <div style="font-size:0.85rem; color:var(--text-mid); font-weight:600;">$500 + API credits</div>
+      </div>
+      <div style="flex:1; min-width:200px; background:rgba(255,255,255,0.7); border-radius:20px; padding:24px; border:2px solid rgba(255,255,255,0.8); text-align:center;">
+        <div style="font-family:'Caveat',cursive; font-size:1.3rem; font-weight:700; color:var(--text); margin-bottom:6px;">Most Impactful</div>
+        <div style="font-size:0.85rem; color:var(--text-mid); font-weight:600;">$500 + NGO partnership</div>
+      </div>
+      <div style="flex:1; min-width:200px; background:rgba(255,255,255,0.7); border-radius:20px; padding:24px; border:2px solid rgba(255,255,255,0.8); text-align:center;">
+        <div style="font-family:'Caveat',cursive; font-size:1.3rem; font-weight:700; color:var(--text); margin-bottom:6px;">Best Solo Hacker</div>
+        <div style="font-size:0.85rem; color:var(--text-mid); font-weight:600;">$300 + mentorship</div>
+      </div>
+      <div style="flex:1; min-width:200px; background:rgba(255,255,255,0.7); border-radius:20px; padding:24px; border:2px solid rgba(255,255,255,0.8); text-align:center;">
+        <div style="font-family:'Caveat',cursive; font-size:1.3rem; font-weight:700; color:var(--text); margin-bottom:6px;">Fan Favorite</div>
+        <div style="font-size:0.85rem; color:var(--text-mid); font-weight:600;">$200 + community spotlight</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section style="background: linear-gradient(135deg, var(--grass) 0%, var(--sky-dark) 100%); padding:64px 24px; text-align:center;">
+  <div class="container">
+    <h2 style="font-family:'Caveat',cursive; font-size:clamp(2rem,5vw,3.2rem); color:white; margin-bottom:14px; font-weight:700;" class="reveal">Ready to build a greener future?</h2>
+    <p style="color:rgba(255,255,255,0.85); font-size:1rem; font-weight:600; margin-bottom:32px; max-width:480px; margin-left:auto; margin-right:auto; line-height:1.6;" class="reveal">Applications are open. Grab your team and start solving the problems that matter most.</p>
+    <button class="btn-primary reveal" style="background:white; color:var(--grass-dark); font-size:1.1rem; padding:16px 44px; animation: pulse-glow 2.5s ease-in-out infinite;">Apply Now — Free</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-animals">
+    <div class="footer-animal">
+      <svg width="36" height="46" viewBox="0 0 36 46" fill="none">
+        <ellipse cx="12" cy="10" rx="4" ry="10" fill="rgba(255,255,255,0.3)"/>
+        <ellipse cx="24" cy="9"  rx="4" ry="10" fill="rgba(255,255,255,0.3)"/>
+        <circle cx="18" cy="24" r="11" fill="rgba(255,255,255,0.25)"/>
+        <ellipse cx="18" cy="37" rx="11" ry="12" fill="rgba(255,255,255,0.2)"/>
+        <circle cx="14" cy="22" r="2.5" fill="rgba(255,255,255,0.6)"/>
+        <circle cx="22" cy="22" r="2.5" fill="rgba(255,255,255,0.6)"/>
+        <ellipse cx="18" cy="27" rx="2" ry="1.5" fill="rgba(255,150,150,0.5)"/>
+      </svg>
+    </div>
+    <div class="footer-animal">
+      <svg width="40" height="50" viewBox="0 0 40 50" fill="none">
+        <circle cx="10" cy="9" r="7" fill="rgba(255,255,255,0.25)"/>
+        <circle cx="30" cy="9" r="7" fill="rgba(255,255,255,0.25)"/>
+        <circle cx="20" cy="24" r="13" fill="rgba(255,255,255,0.22)"/>
+        <ellipse cx="20" cy="40" rx="14" ry="14" fill="rgba(255,255,255,0.18)"/>
+        <circle cx="15" cy="22" r="2.8" fill="rgba(255,255,255,0.6)"/>
+        <circle cx="25" cy="22" r="2.8" fill="rgba(255,255,255,0.6)"/>
+        <ellipse cx="20" cy="28" rx="3" ry="2" fill="rgba(255,255,255,0.35)"/>
+      </svg>
+    </div>
+    <div class="footer-animal">
+      <svg width="44" height="34" viewBox="0 0 44 34" fill="none">
+        <circle cx="10" cy="10" r="7" fill="rgba(255,255,255,0.25)"/>
+        <circle cx="34" cy="10" r="7" fill="rgba(255,255,255,0.25)"/>
+        <ellipse cx="22" cy="24" rx="16" ry="12" fill="rgba(255,255,255,0.2)"/>
+        <circle cx="16" cy="9" r="4" fill="rgba(255,255,255,0.5)"/>
+        <circle cx="28" cy="9" r="4" fill="rgba(255,255,255,0.5)"/>
+        <circle cx="16" cy="9" r="2.5" fill="rgba(255,255,255,0.7)"/>
+        <circle cx="28" cy="9" r="2.5" fill="rgba(255,255,255,0.7)"/>
+        <path d="M14 26 Q22 32 30 26" stroke="rgba(255,255,255,0.6)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+  <div class="footer-logo">SacHacks</div>
+  <div class="footer-sub">Building a greener tomorrow — one commit at a time</div>
+  <div class="footer-links">
+    <a href="#">About</a>
+    <a href="#">FAQ</a>
+    <a href="#">Sponsor Us</a>
+    <a href="#">Code of Conduct</a>
+    <a href="#">Contact</a>
+  </div>
+  <div class="footer-copy">© 2026 SacHacks. Made with love for the planet.</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // Nav background on scroll
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 40) {
+      nav.style.background = 'rgba(201,234,249,0.97)';
+      nav.style.boxShadow = '0 2px 20px rgba(90,173,122,0.15)';
+    } else {
+      nav.style.background = 'rgba(201,234,249,0.85)';
+      nav.style.boxShadow = 'none';
+    }
+  });
+</script>
+</body>
+</html>
